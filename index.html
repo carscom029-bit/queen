@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بوتيك بنوتي</title>
+<meta name="claude:search" content="متجر ملابس حريمي أونلاين بألوان بينك وحركات ناعمة. تتصفح الفساتين والبلوزات والعبايات وتضيف للسلة وتدفع بإنستا باي أو فودافون كاش. صاحبة المتجر تدخل بكلمة سر وتضيف منتجات بأسعار وصور. شبه متاجر الأزياء النسائية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6f8;--card:#fff;--ink:#4a2f3a;--mut:#a58492;--pink:#d9779a;--pink2:#f0b8cc;--soft:#fbe9ef;--line:#f3d9e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26141c;--card:#341b26;--ink:#ffe8f0;--mut:#d9a3b8;--soft:#4a2433;--line:#5a2f40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#26141c;--card:#341b26;--ink:#ffe8f0;--mut:#d9a3b8;--soft:#4a2433;--line:#5a2f40;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;overflow-x:hidden}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:linear-gradient(120deg,#d9779a,#e8a2bb);color:#fff;box-shadow:0 4px 18px #e8608a44}
+@keyframes shine{to{background-position:-200% 0}}
+header h1{margin:0;font-size:20px;font-weight:800;animation:pop .8s both}
+.hb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:0;border-radius:999px;padding:9px 16px;font:600 14px Cairo,sans-serif;cursor:pointer;background:var(--pink);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px #e8608a55}.btn:active{transform:scale(.94)}
+.btn.w{background:#ffffff33;color:#fff;box-shadow:none}.btn.s{background:var(--soft);color:var(--pink)}.btn.r{background:#ffd9d9;color:#c0334d}
+.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.25) rotate(-6deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.hero{position:relative;overflow:hidden;margin:16px;padding:28px 20px;border-radius:24px;background:linear-gradient(135deg,var(--soft),var(--card));border:1px solid var(--line);text-align:center;animation:up .7s both}
+.hero h2{margin:0 0 6px;font-size:24px;color:var(--pink)}.hero p{margin:0;color:var(--mut)}
+.hero i{position:absolute;bottom:-20px;font-style:normal;opacity:.5;animation:float 7s linear infinite}
+@keyframes float{to{transform:translateY(-190px) rotate(40deg);opacity:0}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font:600 13px Cairo,sans-serif;cursor:pointer;transition:all .25s}
+.chip:hover{transform:translateY(-2px)}.chip.on{background:var(--pink);color:#fff;border-color:var(--pink);transform:scale(1.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:12px 16px 40px;max-width:1000px;margin:auto}
+.card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 6px 18px #e8608a1a;animation:up .6s both;animation-delay:calc(var(--i)*70ms);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #e8608a38}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.ph{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(160deg,var(--soft),var(--pink2));background-size:cover;background-position:center;overflow:hidden;transition:background-image .3s}
+.ph[data-sl]{cursor:pointer}.card:hover .ph.em{animation:wig .8s}
+@keyframes wig{30%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(6deg) scale(1.08)}}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots b{width:7px;height:7px;border-radius:50%;background:#fff9;transition:all .3s}.dots b.on{background:#fff;width:18px;border-radius:6px}
+.info{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info b{font-size:14px}.price{color:var(--pink);font-weight:800}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+.ov{position:fixed;inset:0;background:#0006;z-index:20;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(3px)}.ov.on{opacity:1;pointer-events:auto}
+.pan{position:fixed;top:0;bottom:0;left:0;width:min(420px,100%);background:var(--bg);z-index:21;overflow-y:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility .45s}
+.pan.on{transform:none;visibility:visible}
+.pan h3{margin:0 0 12px;color:var(--pink)}
+.row{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;animation:up .4s both}
+.row .t{flex:1;font-size:14px}.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--pink);font-weight:800;cursor:pointer;transition:transform .15s}.q button:active{transform:scale(.8)}
+input,select{width:100%;padding:10px 12px;margin:4px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:14px Cairo,sans-serif;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px #e8608a22}
+.pay{background:var(--card);border:2px dashed var(--pink);border-radius:16px;padding:12px;margin:12px 0;font-size:14px}
+.pay div{margin:8px 0}.pay b{color:var(--pink);font-size:16px;user-select:all}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+.badge{background:#fff;color:var(--pink);border-radius:999px;padding:0 7px;font-size:12px;font-weight:800;margin-inline-start:4px;display:inline-block}
+.prev{display:flex;gap:6px;margin-bottom:8px}.prev img{width:56px;height:70px;object-fit:cover;border-radius:10px;animation:pop .3s}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,30px);opacity:0;background:var(--pink);color:#fff;padding:10px 20px;border-radius:999px;z-index:30;font-size:14px;transition:all .35s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body{background:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(-45deg,#26141c,#3a1a29,#2a1630,#26141c);background-size:400% 400%}}
+@keyframes bgm{50%{background-position:100% 50%}}
+.card{animation:up .6s both}
+@keyframes glowc{to{translate:0 -7px;box-shadow:0 18px 30px #e8608a40}}
+.ph::after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.info .btn{animation:none}
+@keyframes glow{50%{box-shadow:0 0 0 7px #e8608a22,0 0 18px #ff9ec0;transform:scale(1.04)}}
+.price{display:inline-block}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+header h1{display:inline-block;animation:pop .8s both}
+@keyframes swing{25%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(4deg) scale(1.05)}}
+.hero h2{display:inline-block}
+@keyframes hop{50%{transform:translateY(-8px) scale(1.05)}}
+.chip{animation:pop .5s both}
+@keyframes wob{50%{transform:translateY(-3px) rotate(-2deg)}}
+.chip.on{animation:none}
+#cartBtn{}
+@keyframes shk{90%{transform:rotate(0)}93%{transform:rotate(-9deg)}96%{transform:rotate(9deg)}}
+
+.hero i{display:none}
+#cartBtn.bump{animation:bump .6s}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;background:radial-gradient(circle at 25% 20%,#fbe0ea,transparent 55%),radial-gradient(circle at 80% 85%,#e6d9f5,transparent 55%),linear-gradient(160deg,#d9779a,#f0b8cc);color:#fff;text-align:center;transition:opacity .9s,transform .9s,visibility .9s}
+#splash.out{opacity:0;transform:scale(1.5);visibility:hidden;pointer-events:none}
+.sp-ic{font-size:100px;animation:spin3 2.6s ease-in-out infinite,pop 1s both;filter:drop-shadow(0 10px 20px #0003)}
+@keyframes spin3{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.2)}}
+.sp-t{font-size:40px;font-weight:800;text-shadow:0 4px 22px #0004;animation:rise 1s .3s both}
+.sp-s{font-size:17px;opacity:.95;animation:rise 1s .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.8)}}
+.sp-bar{width:180px;height:7px;border-radius:9px;background:#ffffff55;overflow:hidden;margin-top:10px}
+.sp-bar i{display:block;height:100%;width:100%;background:#fff;border-radius:9px;transform-origin:right;animation:fill 3.4s linear both}
+@keyframes fill{from{transform:scaleX(0)}}
+.sp-go{margin-top:8px;background:#fff;color:#ff3d81;animation:rise 1s 1.6s both,glow 1.8s 2.6s infinite}
+.pt{position:absolute;top:-50px;animation:fall linear infinite;opacity:.55}
+@keyframes fall{to{transform:translate(30px,115vh) rotate(90deg)}}
+.ph.em{font-size:64px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="sp-ic">👗</div><div class="sp-t" id="spn"></div><div class="sp-s">أحلى هدوم للبنوتات 💖✨</div><div class="sp-bar"><i></i></div><button class="btn sp-go" id="spGo">ادخلي المتجر 🎀</button></div>
+<header>
+  <h1 id="sn">🎀 بوتيك بنوتي</h1>
+  <div class="hb">
+    <button class="btn w" id="lgBtn">🔐 صاحبة المتجر</button>
+    <button class="btn w" id="adBtn" hidden>⚙️ لوحة التحكم</button>
+    <button class="btn w" id="outBtn" hidden>خروج</button>
+    <button class="btn w" id="cartBtn">🛒 السلة<span class="badge" id="cnt">0</span></button>
+  </div>
+</header>
+<div class="hero"><i style="left:8%">💖</i><i style="left:30%;animation-delay:2s">🎀</i><i style="left:55%;animation-delay:4s">✨</i><i style="left:80%;animation-delay:1s">🌸</i><h2>أحلى هدوم للبنوتات 💖</h2><p>اختاري اللي يعجبك وضيفيه للسلة وكملي الطلب بسهولة</p></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="ov" id="ov"></div>
+
+<div class="pan" id="cartP">
+  <h3>🛒 سلة التسوق</h3>
+  <div id="items"></div>
+  <div class="tot"><span>الإجمالي</span><span id="total">0</span></div>
+  <div class="pay">
+    <b style="font-size:14px;color:var(--ink)">💳 حوّلي المبلغ على أحد الأرقام دي:</b>
+    <div>إنستا باي: <b id="ip"></b></div>
+    <div>فودافون كاش: <b id="vc"></b></div>
+  </div>
+  <input id="cn" placeholder="الاسم">
+  <input id="cp" placeholder="رقم الموبايل" inputmode="tel">
+  <input id="ca" placeholder="العنوان بالتفصيل">
+  <label style="font-size:13px;color:var(--mut)">📸 صورة تحويل الفلوس (إجباري قبل التأكيد)</label>
+  <input id="shot" type="file" accept="image/*">
+  <div class="prev" id="shotPrev"></div>
+  <button class="btn" style="width:100%" id="order">تأكيد الطلب وإرساله على واتساب</button>
+  <p style="font-size:12px;color:var(--mut)">بعد التأكيد هتظهر قايمة المشاركة: اختاري واتساب ثم شات المتجر، وصورة التحويل والطلب هيتبعتوا مع بعض.</p>
+  <button class="btn s" style="width:100%" data-close>إغلاق</button>
+</div>
+
+<div class="pan" id="lgP">
+  <h3>🔐 دخول صاحبة المتجر</h3>
+  <p style="color:var(--mut);font-size:14px">الدخول لصاحبة المتجر فقط، ومفيش تسجيل حسابات جديدة.</p>
+  <input id="pw" type="password" placeholder="كلمة السر">
+  <button class="btn" style="width:100%" id="goBtn">دخول</button>
+  <p id="lgMsg" style="font-size:13px;color:#c0334d"></p>
+  <button class="btn s" style="width:100%" data-close>إغلاق</button>
+</div>
+
+<div class="pan" id="adP">
+  <h3>⚙️ لوحة صاحبة المتجر</h3>
+  <input id="an" placeholder="اسم القطعة (مثال: فستان سواريه)">
+  <input id="apr" type="number" min="0" placeholder="السعر">
+  <select id="ac"></select>
+  <label style="font-size:13px;color:var(--mut)">صور المنتج (لحد 3 صور)</label>
+  <input id="af" type="file" accept="image/*" multiple>
+  <div class="prev" id="prev"></div>
+  <button class="btn" style="width:100%" id="addBtn">➕ إضافة المنتج</button>
+  <p id="adMsg" style="font-size:13px;color:var(--mut)"></p>
+  <h3 style="margin-top:20px">المنتجات المضافة</h3>
+  <div id="adList"></div>
+  <button class="btn s" style="width:100%" data-close>إغلاق</button>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ ✏️ عدّلي الإعدادات دي ============ */
+const CONFIG={
+  STORE_NAME:"بوتيك بنوتي",
+  ADMIN_PASSWORD:"banoty2026",          // كلمة سر صاحبة المتجر (غيّريها!)
+  INSTAPAY:"ضعي-رقم-انستا-باي-هنا",        // رقم/عنوان إنستا باي
+  VODAFONE_CASH:"ضعي-رقم-فودافون-كاش",     // رقم فودافون كاش
+  ORDER_API:"",                            // رابط الـ Worker بعد ما تنشريه (لو فاضي بيفتح واتساب زي القديم)
+  WHATSAPP:"201032511244",                  // واتساب استلام الطلبات بصيغة دولية بدون +
+  CURRENCY:"ج.م"
+};
+const CATS=["فساتين","بلوزات","عبايات","حجاب","بناطيل"];
+const SAMPLES=[
+ {id:"s1",name:"فستان سواريه وردي",price:850,cat:"فساتين",emoji:"👗"},
+ {id:"s2",name:"بلوزة ساتان",price:320,cat:"بلوزات",emoji:"👚"},
+ {id:"s3",name:"عباية كريب",price:700,cat:"عبايات",emoji:"🧕"},
+ {id:"s4",name:"طرحة شيفون",price:150,cat:"حجاب",emoji:"🎀"},
+ {id:"s5",name:"بنطلون واسع",price:400,cat:"بناطيل",emoji:"👖"},
+ {id:"s6",name:"فستان كاجوال",price:560,cat:"فساتين",emoji:"👗"}
+];
+/* ================================================ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let remote=[],local=ld("lp","[]"),cat="الكل",cart=ld("cart","{}"),db=null,canDb=false,admin=ld("adm","false")===true,imgs=[],slides={};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1900)};
+const money=n=>(+n).toLocaleString("ar-EG")+" "+CONFIG.CURRENCY;
+const all=()=>[...local.map(p=>({...p,src:"local"})),...remote.map(p=>({...p,src:"db"}))].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+const list=()=>{const a=all();return a.length?a:SAMPLES};
+
+$("sn").textContent="🎀 "+CONFIG.STORE_NAME;$("ip").textContent=CONFIG.INSTAPAY;$("vc").textContent=CONFIG.VODAFONE_CASH;
+$("ac").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
+
+function render(){
+  $("chips").innerHTML=["الكل",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
+  const l=list().filter(p=>cat==="الكل"||p.cat===cat);
+  $("grid").innerHTML=l.length?l.map((p,i)=>{
+    const im=p.imgs||(p.img?[p.img]:[]),k=(slides[p.id]||0)%Math.max(im.length,1);
+    const bg=im.length?`style="background-image:url('${esc(im[k])}')"`:"";
+    const dots=im.length>1?`<div class="dots">${im.map((_,j)=>`<b class="${j===k?"on":""}"></b>`).join("")}</div>`:"";
+    return `<div class="card" style="--i:${i}"><div class="ph ${im.length?"":"em"}" ${im.length>1?`data-sl="${esc(p.id)}"`:""} ${bg}>${im.length?"":esc(p.emoji||"👗")}${dots}</div><div class="info"><b>${esc(p.name)}</b><span class="price">${money(p.price)}</span><button class="btn" data-add="${esc(p.id)}">أضيفي للسلة 🛍️</button></div></div>`}).join(""):'<div class="empty">مفيش منتجات في القسم ده لسه 🌸</div>';
+  renderCart();renderAdmin();
+}
+function renderCart(){
+  const ids=Object.keys(cart);let tot=0,n=0;
+  $("items").innerHTML=ids.length?ids.map(id=>{const c=cart[id];tot+=c.price*c.qty;n+=c.qty;return `<div class="row"><div class="t"><b>${esc(c.name)}</b><br><span class="price">${money(c.price)}</span></div><div class="q"><button data-q="${esc(id)}" data-d="1">+</button><b>${c.qty}</b><button data-q="${esc(id)}" data-d="-1">−</button></div></div>`}).join(""):'<div class="empty">السلة فاضية 💗</div>';
+  $("total").textContent=money(tot);$("cnt").textContent=n;
+}
+function renderAdmin(){
+  const a=all();
+  $("adList").innerHTML=a.length?a.map(p=>`<div class="row"><div class="t">${esc(p.name)} — ${money(p.price)}</div><button class="btn r" data-del="${esc(p.id)}" data-src="${p.src}">حذف</button></div>`).join(""):'<div class="empty">لسه مفيش منتجات مضافة. المعروض حاليًا نماذج تجريبية.</div>';
+  $("lgBtn").hidden=admin;$("adBtn").hidden=!admin;$("outBtn").hidden=!admin;
+}
+const open=id=>{$("ov").classList.add("on");$(id).classList.add("on")};
+const closeAll=()=>document.querySelectorAll(".ov.on,.pan.on").forEach(e=>e.classList.remove("on"));
+const bumpCart=()=>{const b=$("cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")};
+const fly=b=>{try{const ph=b.closest(".card").querySelector(".ph"),r=ph.getBoundingClientRect(),c=$("cartBtn").getBoundingClientRect(),cs=getComputedStyle(ph);const el=document.createElement("div");const w=Math.min(r.width,110),h=w*1.25;el.style.cssText=`position:fixed;z-index:60;left:${r.left+r.width/2-w/2}px;top:${r.top+r.height/2-h/2}px;width:${w}px;height:${h}px;border-radius:18px;background-image:${cs.backgroundImage};background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 10px 30px #ff3d8199;pointer-events:none`;if(ph.classList.contains("em"))el.textContent=ph.childNodes[0].textContent;document.body.appendChild(el);const dx=c.left+c.width/2-(r.left+r.width/2),dy=c.top+c.height/2-(r.top+r.height/2);const a=el.animate([{transform:"scale(1) rotate(0)",opacity:1},{transform:`translate(${dx*.4}px,${dy*.4-90}px) scale(.8) rotate(-120deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.12) rotate(360deg)`,opacity:.4}],{duration:900,easing:"ease-in-out"});a.onfinish=()=>{el.remove();bumpCart()}}catch(e){bumpCart()}};
+
+async function login(){
+  if($("pw").value===CONFIG.ADMIN_PASSWORD){admin=true;sv("adm",true);$("pw").value="";$("lgMsg").textContent="";closeAll();render();toast("أهلاً بيكي 💖");setTimeout(()=>open("adP"),450)}
+  else $("lgMsg").textContent="كلمة السر غلط";
+}
+async function addProduct(){
+  const name=$("an").value.trim(),pr=$("apr").value;
+  if(!name||pr==="")return $("adMsg").textContent="اكتبي الاسم والسعر";
+  const p={id:"p"+Date.now(),name,price:+pr,cat:$("ac").value,imgs,createdAt:Date.now()};
+  let shared=false;
+  if(db&&canDb){try{await db.collection("products").doc(p.id).set(p);shared=true}catch(e){}}
+  if(!shared){local.unshift(p);if(!sv("lp",local)){local.shift();return $("adMsg").textContent="الصور كبيرة، قللي عددها."}}
+  $("an").value="";$("apr").value="";$("af").value="";imgs=[];$("prev").innerHTML="";
+  $("adMsg").textContent=shared?"تمت الإضافة وظهرت للكل ✅":"تمت الإضافة (ظاهرة على الجهاز ده فقط) ✅";
+  render();
+}
+
+document.addEventListener("click",async e=>{
+  const sl=e.target.closest("[data-sl]");
+  if(sl){const id=sl.dataset.sl;slides[id]=(slides[id]||0)+1;render();return}
+  const t=e.target.closest("button,.ov");if(!t)return;
+  if(t.dataset.cat){cat=t.dataset.cat;render()}
+  else if(t.dataset.add){const p=list().find(x=>x.id===t.dataset.add);if(p){const im=p.imgs||[];const c=cart[p.id]||{name:p.name,price:+p.price,qty:0};c.qty++;cart[p.id]=c;sv("cart",cart);renderCart();fly(t);toast("اتضافت للسلة 💖")}}
+  else if(t.dataset.q){const c=cart[t.dataset.q];c.qty+=+t.dataset.d;if(c.qty<=0)delete cart[t.dataset.q];sv("cart",cart);renderCart()}
+  else if(t.dataset.del){
+    if(t.dataset.src==="local"){local=local.filter(p=>p.id!==t.dataset.del);sv("lp",local);render()}
+    else if(db){try{await db.collection("products").doc(t.dataset.del).delete()}catch(x){toast("تعذّر الحذف")}}
+  }
+  else if(t.id==="cartBtn")open("cartP");
+  else if(t.id==="lgBtn")open("lgP");
+  else if(t.id==="goBtn")login();
+  else if(t.id==="adBtn")open("adP");
+  else if(t.id==="outBtn"){admin=false;sv("adm",false);closeAll();render();toast("تم تسجيل الخروج")}
+  else if(t.id==="ov"||t.dataset.close!==undefined)closeAll();
+  else if(t.id==="addBtn")addProduct();
+  else if(t.id==="order"){
+    const ids=Object.keys(cart);if(!ids.length)return toast("السلة فاضية");
+    if(!$("cn").value||!$("cp").value||!$("ca").value)return toast("كملي الاسم والموبايل والعنوان");
+    if(!shotBlob)return toast("لازم ترفعي سكرين التحويل الأول 📸");
+    let tot=0;const lines=ids.map(i=>{const c=cart[i];tot+=c.price*c.qty;return `• ${c.name} × ${c.qty} = ${c.price*c.qty} ${CONFIG.CURRENCY}`});
+    const msg=`طلب جديد 🎀\n${lines.join("\n")}\nالإجمالي: ${tot} ${CONFIG.CURRENCY}\nالاسم: ${$("cn").value}\nالموبايل: ${$("cp").value}\nالعنوان: ${$("ca").value}\n(هبعت سكرين شوت التحويل)`;
+    if(CONFIG.ORDER_API){const fd=new FormData();fd.append("text",msg);fd.append("shot",shotFile);const ob=$("order");ob.disabled=true;try{const r=await fetch(CONFIG.ORDER_API,{method:"POST",body:fd});if(r.ok){cart={};sv("cart",cart);renderCart();closeAll();ob.disabled=false;toast("تم إرسال طلبك للمتجر ✅ هنتواصل معاكي قريب 💖");return}}catch(x){}ob.disabled=false;toast("تعذر الإرسال المباشر، هنفتحلك واتساب")}
+    let note="افتحي الشات وابعتي صورة التحويل 📎";
+    try{if(navigator.canShare&&navigator.canShare({files:[shotFile]})){await navigator.share({files:[shotFile],text:msg});toast("تم ✅");return}}catch(y){if(y&&y.name==="AbortError")return}
+    try{await navigator.clipboard.write([new ClipboardItem({"image/png":shotBlob})]);note="الصورة اتنسخت، الصقيها في الشات 📋"}catch(x){}
+    toast(note);window.open("https://wa.me/"+CONFIG.WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+  }
+});
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+(()=>{const s=$("splash");$("spn").textContent=CONFIG.STORE_NAME;const E=["🌸","💖","🎀","✨","🦋","💗","🌷","👠","👜"];for(let i=0;i<6;i++){const p=document.createElement("span");p.className="pt";p.textContent=E[i%E.length];p.style.cssText=`left:${Math.random()*100}%;font-size:${18+Math.random()*22}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;s.appendChild(p)}const go=()=>s.classList.add("out");$("spGo").onclick=go;setTimeout(go,4200)})();
+let shotBlob=null,shotFile=null;
+$("shot").addEventListener("change",e=>{const f=e.target.files[0];shotBlob=null;$("shotPrev").innerHTML="";if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{shotBlob=b;shotFile=new File([b],"payment.png",{type:"image/png"});const x=new Image();x.src=URL.createObjectURL(b);$("shotPrev").appendChild(x)},"image/png")};im.src=URL.createObjectURL(f)});
+$("af").addEventListener("change",e=>{
+  imgs=[];$("prev").innerHTML="";
+  [...e.target.files].slice(0,3).forEach(f=>{
+    const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.62);imgs.push(d);const x=new Image();x.src=d;$("prev").appendChild(x)};
+    im.src=URL.createObjectURL(f);
+  });
+});
+
+render();
+(()=>{const f=document.createElement("div");f.style.cssText="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4";const E=["🎀","✨","🎀","🌸","✨"];for(let i=0;i<9;i++){const s=document.createElement("span");s.className="pt";s.textContent=E[i%E.length];s.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*8}px;animation-duration:${14+Math.random()*10}s;animation-delay:${-Math.random()*20}s`;f.appendChild(s)}document.body.appendChild(f)})();
+/* مزامنة المنتجات بين كل الزوار (لما الصفحة تتفتح من claude.ai) */
+(async()=>{
+  try{
+    const d=await claude.use("db");
+    if(d){db=d;d.collection("products").onSnapshot(s=>{remote=s.docs.map(x=>({id:x.id,...x.data()}));render()})}
+    const u=await claude.use("user");
+    canDb=!!(u&&await u.canEdit());
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
